@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Address คืออะไร? | คู่มือเรียนรู้และเครื่องมือคำนวณ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo mono">&lt;IP_Guide /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#basics">พื้นฐาน</a></li>
+        <li><a href="#compare">IPv4 vs IPv6</a></li>
+        <li><a href="#classes">คลาส IPv4</a></li>
+        <li><a href="#tools">เครื่องมือคำนวณ</a></li>
+        <li><a href="#check-my-ip">ดู IP เครื่อง</a></li>
+        <li><a href="#quiz">แบบทดสอบ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero container">
+    <span class="badge">Network &amp; Internet Basics</span>
+    <h1>IP Address คืออะไร?</h1>
+    <p>
+      เรียนรู้หลักการทำงานของ <strong>Internet Protocol Address</strong> หรือ "บ้านเลขที่บนโลกอินเทอร์เน็ต"
+      พร้อมเครื่องมือตรวจสอบ IP, คำนวณ Subnet / CIDR และแบบทดสอบแบบโต้ตอบได้
+    </p>
+  </header>
+
+  <main class="container">
+    <!-- พื้นฐาน -->
+    <section id="basics">
+      <h2>ความรู้พื้นฐานเกี่ยวกับ IP Address</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>เปรียบเทียบกับบ้านเลขที่</h3>
+          <p>
+            เหมือนกับการส่งจดหมายที่ต้องระบุบ้านเลขที่ <strong>IP Address</strong> เป็นหมายเลขประจำตัวอุปกรณ์ในเครือข่าย
+            เพื่อให้ข้อมูลถูกส่งไปยังคอมพิวเตอร์ มือถือ หรือเซิร์ฟเวอร์ได้อย่างถูกต้อง
+          </p>
+        </div>
+        <div class="card">
+          <h3>Public IP (IP สาธารณะ)</h3>
+          <p>
+            เป็นหมายเลขที่ใช้ติดต่อสื่อสารบนอินเทอร์เน็ตทั่วโลก ได้รับแจกจากผู้ให้บริการอินเทอร์เน็ต (ISP)
+            และต้องไม่ซ้ำกันในโลก
+          </p>
+        </div>
+        <div class="card">
+          <h3>Private IP (IP ส่วนตัว)</h3>
+          <p>
+            เป็นหมายเลขที่ใช้ภายในเครือข่ายท้องถิ่น (LAN) เช่น ที่บ้านหรือออฟฟิศ
+            เช่น <code class="mono">192.168.x.x</code> หรือ <code class="mono">10.x.x.x</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ตารางเปรียบเทียบ -->
+    <section id="compare">
+      <h2>เปรียบเทียบ IPv4 และ IPv6</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>คุณสมบัติ</th>
+              <th>IPv4</th>
+              <th>IPv6</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ขนาดข้อมูล</strong></td>
+              <td>32 บิต</td>
+              <td>128 บิต</td>
+            </tr>
+            <tr>
+              <td><strong>รูปแบบตัวเลข</strong></td>
+              <td>เลขฐานสิบ คั่นด้วยจุด (<code class="mono">.</code>)</td>
+              <td>เลขฐานสิบหก คั่นด้วยโคลอน (<code class="mono">:</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>ตัวอย่าง</strong></td>
+              <td class="mono">192.168.1.1</td>
+              <td class="mono">2001:0db8::8a2e:0370:7334</td>
+            </tr>
+            <tr>
+              <td><strong>จำนวนหมายเลขทั้งหมด</strong></td>
+              <td>ประมาณ 4.3 พันล้านหมายเลข</td>
+              <td>ประมาณ 3.4 × 10<sup>38</sup> หมายเลข</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- คลาสของ IPv4 -->
+    <section id="classes">
+      <h2>คลาสของ IPv4 (Class A – E)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>ช่วง Octet แรก</th>
+              <th>Default Subnet Mask</th>
+              <th>การใช้งาน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Class A</strong></td>
+              <td class="mono">1 – 126</td>
+              <td class="mono">255.0.0.0 (/8)</td>
+              <td>เครือข่ายขนาดใหญ่มาก</td>
+            </tr>
+            <tr>
+              <td><strong>Class B</strong></td>
+              <td class="mono">128 – 191</td>
+              <td class="mono">255.255.0.0 (/16)</td>
+              <td>องค์กรหรือมหาวิทยาลัยขนาดกลาง</td>
+            </tr>
+            <tr>
+              <td><strong>Class C</strong></td>
+              <td class="mono">192 – 223</td>
+              <td class="mono">255.255.255.0 (/24)</td>
+              <td>เครือข่ายขนาดเล็ก เช่น บ้าน หรือ SME</td>
+            </tr>
+            <tr>
+              <td><strong>Class D</strong></td>
+              <td class="mono">224 – 239</td>
+              <td>-</td>
+              <td>Multicast</td>
+            </tr>
+            <tr>
+              <td><strong>Class E</strong></td>
+              <td class="mono">240 – 255</td>
+              <td>-</td>
+              <td>สำรองไว้สำหรับการวิจัยและทดลอง</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color: var(--muted); font-size: 0.9rem; margin-top: 10px;">
+        * หมายเหตุ: ช่วง <code class="mono">127.0.0.0 – 127.255.255.255</code> สงวนไว้สำหรับ <strong>Loopback</strong> (เช่น <code class="mono">127.0.0.1</code> หรือ localhost)
+      </p>
+    </section>
+
+    <!-- เครื่องมือโต้ตอบ -->
+    <section id="tools">
+      <h2>เครื่องมือโต้ตอบ (Interactive Tools)</h2>
+      <div class="grid-2">
+        <!-- Tool 1: Validator -->
+        <div class="card">
+          <h3>1. IPv4 Validator &amp; Class Checker</h3>
+          <p>กรอกหมายเลข IPv4 (กด Enter ได้) เพื่อตรวจสอบความถูกต้อง คลาส ประเภท และเลขฐานสอง</p>
+          <div class="input-group">
+            <input type="text" id="ipInput" value="192.168.1.10" placeholder="เช่น 192.168.1.1" />
+            <button type="button" onclick="checkIP()">ตรวจสอบ</button>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-chip" onclick="setIP('8.8.8.8')">8.8.8.8</button>
+            <button type="button" class="btn-chip" onclick="setIP('10.0.0.5')">10.0.0.5</button>
+            <button type="button" class="btn-chip" onclick="setIP('127.0.0.1')">127.0.0.1</button>
+            <button type="button" class="btn-chip" onclick="setIP('172.16.50.1')">172.16.50.1</button>
+          </div>
+          <div id="ipResult" class="result-box"></div>
+        </div>
+
+        <!-- Tool 2: CIDR Calculator -->
+        <div class="card">
+          <h3>2. Subnet Mask / CIDR Calculator</h3>
+          <p>เลื่อนเพื่อเลือกค่า CIDR Prefix (เช่น <code class="mono">/24</code>)</p>
+          <div style="margin-top: 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span>CIDR Prefix</span>
+              <strong id="cidrDisplay" class="mono" style="color:var(--accent); font-size:1.25rem;">/24</strong>
+            </div>
+            <input type="range" id="cidrSlider" min="8" max="32" value="24" oninput="calcCIDR()" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+              <button type="button" class="btn-chip" onclick="setCIDR(8)">/8</button>
+              <button type="button" class="btn-chip" onclick="setCIDR(16)">/16</button>
+              <button type="button" class="btn-chip" onclick="setCIDR(24)">/24</button>
+              <button type="button" class="btn-chip" onclick="setCIDR(28)">/28</button>
+              <button type="button" class="btn-chip" onclick="setCIDR(30)">/30</button>
+              <button type="button" class="btn-chip" onclick="setCIDR(32)">/32</button>
+            </div>
+          </div>
+          <div id="cidrResult" class="result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- วิธีดู IP บนเครื่อง -->
+    <section id="check-my-ip">
+      <h2>วิธีดู IP Address ของเครื่องตัวเอง</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Windows (CMD / PowerShell)</h3>
+          <p>พิมพ์คำสั่งด้านล่างเพื่อดู IPv4 Address และ Subnet Mask ของเครื่อง:</p>
+          <div class="result-box mono" style="margin-top:10px; color:var(--accent);">ipconfig</div>
+        </div>
+        <div class="card">
+          <h3>macOS (Terminal)</h3>
+          <p>พิมพ์คำสั่งเพื่อดู IP ที่ใช้งานอยู่บน Wi-Fi หรือสาย LAN:</p>
+          <div class="result-box mono" style="margin-top:10px; color:var(--accent);">ipconfig getifaddr en0</div>
+        </div>
+        <div class="card">
+          <h3>Linux (Terminal)</h3>
+          <p>พิมพ์คำสั่งเพื่อดูรายการ IP และ Interface ทั้งหมดในระบบ:</p>
+          <div class="result-box mono" style="margin-top:10px; color:var(--accent);">ip a</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+        <h2 style="margin-bottom:0;">แบบทดสอบสั้น (Mini Quiz)</h2>
+        <button type="button" class="btn-chip" onclick="renderQuiz()">ทำแบบทดสอบใหม่</button>
+      </div>
+      <div class="card" id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      สร้างขึ้นเพื่อการเรียนรู้เรื่อง IP Address • แก้ไขต่อยอดได้ทันทีใน Visual Studio Code
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
